@@ -43,6 +43,10 @@ assignments he found hard in his Danish reading workbook. All words, stories and
 | Hvad sker der? | Builds a sentence from word tiles, then spells its tricky word | His sentence writing had *valter* (vælter), *mysik* (musik) |
 
 Each station gives stars (best result is kept), XP and gold. There's no time pressure and no monsters.
+A good routine is one Læselejren station before a battle, starting with *Tre slags d*. The d rules here (hard first,
+soft after a vowel, silent after n/l/r) are a simplification; casual speech varies, so words with unclear
+pronunciation (*havde*, *sagde*, *med*, *ned*) are left out. Change the lists in `js/data/warmup.js` to match
+what his teacher uses.
 
 ## Research-backed mechanics
 
