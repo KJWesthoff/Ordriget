@@ -13,6 +13,7 @@ import { BattleScene } from './scenes/battle.js';
 import { PuzzleScene } from './scenes/puzzle.js';
 import { VillageScene } from './scenes/village.js';
 import { ChestScene } from './scenes/chest.js';
+import { WarmupScene } from './scenes/warmup.js';
 import { menuScreen } from './scenes/menus.js';
 
 export function toTitle() { setScene(new TitleScene()); }
@@ -92,6 +93,8 @@ async function nodeEnd(ch, i, win) {
   }
   toMap(ch);
 }
+
+export function startWarmup() { setScene(new WarmupScene({ onEnd: () => toMap() })); }
 
 export async function startTraining() {
   if (!save.seen.training) { save.seen.training = true; persist(); await dialog(TRAINING_INTRO); }

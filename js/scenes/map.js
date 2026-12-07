@@ -6,7 +6,7 @@ import { CHAPTERS, MONSTERS } from '../data/game.js';
 import { STORY } from '../data/story.js';
 import { mastery } from '../learn.js';
 import { tween } from '../fx.js';
-import { startNode, toMap, startTraining, startChest } from '../flow.js';
+import { startNode, toMap, startTraining, startChest, startWarmup } from '../flow.js';
 
 const ICON = { battle: 'icoBattle', puzzle: 'icoPuzzle', village: 'icoVillage', boss: 'icoBoss' };
 const COLOR = { battle: '#d82800', puzzle: '#f8b800', village: '#00a800', boss: '#940084' };
@@ -145,7 +145,7 @@ export class MapScene {
       btn(ready ? (done ? '↻ Spil igen' : '▶ Start') : 'Går derhen...', () => ready && startNode(this.ch, i), 'primary big', { disabled: ready ? null : true }),
       h('div', { class: 'row' },
         btn('🗼 Træning', () => startTraining(), 'grow small'),
-        h('div', { class: 'small dim grow center' }, 'Tryk på et sted på kortet'),
+        btn('🔥 Læselejren', () => startWarmup(), 'grow small'),
       ),
     );
   }

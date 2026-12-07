@@ -11,7 +11,7 @@ export function newSave(name, hair, tunic) {
     inv: { drik: 2, fjer: 3 },
     lvl: 1, xp: 0, gold: 20,
     ch: 0, done: {}, seen: {}, mapPos: {},
-    chests: {}, lore: [], bonusMp: 0,
+    chests: {}, lore: [], bonusMp: 0, warm: {},
     words: {},
     custom: [],
     stats: { answers: 0, correct: 0, days: {} },
@@ -36,7 +36,7 @@ export function load() {
 function fill(s) {
   s.settings = Object.assign({ music: true, sfx: true, voice: true, rate: 0.85, readStory: false }, s.settings);
   s.custom ||= []; s.mapPos ||= {}; s.stats ||= { answers: 0, correct: 0, days: {} };
-  s.chests ||= {}; s.lore ||= []; s.bonusMp ||= 0;
+  s.chests ||= {}; s.lore ||= []; s.bonusMp ||= 0; s.warm ||= {};
   return s;
 }
 export function setSave(s) { save = s; persist(); }

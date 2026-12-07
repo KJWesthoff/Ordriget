@@ -29,6 +29,21 @@ Every word also has its English equivalent, shown as a **bridge** (`EN sister �
 mistake. This is contrastive analysis: the difference between the two languages is named explicitly instead of
 left for him to discover.
 
+## Læselejren (warm-up)
+
+A separate camp, reached from the map ("🔥 Læselejren"), with listening and reading tasks modelled on the kinds of
+assignments he found hard in his Danish reading workbook. All words, stories and clues are written for this game.
+
+| Station | What he does | Why |
+|---|---|---|
+| Tre slags d | Hears and reads a word, decides if the d is hard (dør), soft (blad) or silent (and) | He mixed these up, e.g. *pinde* as soft and *åbnede* as silent. Tip: soft d sounds like English "th" in "the" |
+| Find blødt d | Taps every soft-d word in a short story; hard- and silent-d words are traps | He found 4 of 12, and counted silent-d words |
+| Rigtige ord eller vrøvl? | Picks the real words in a rhyme family (-ikke, -inde, -ække, -ugle) | Reading real words vs. nonsense words |
+| Billedkryds | Spells the word for an emoji and a written clue; one letter from each word builds a code word | Picture-to-spelling recall (sæbe, ræv, snegl …) |
+| Hvad sker der? | Builds a sentence from word tiles, then spells its tricky word | His sentence writing had *valter* (vælter), *mysik* (musik) |
+
+Each station gives stars (best result is kept), XP and gold. There's no time pressure and no monsters.
+
 ## Research-backed mechanics
 
 - **Retrieval practice with immediate corrective feedback.** Spelling a word from memory beats copying or

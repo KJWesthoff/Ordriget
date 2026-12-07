@@ -310,3 +310,31 @@ textarea { width: 100%; font-family: var(--vt); font-size: 20px; background: #00
 .node-card, .item, .ab { border-radius: 3px; }
 .modal { background: linear-gradient(180deg, #1c2880 0%, #0c1040 100%); border-radius: 5px; }
 .sumgrid, .newab, .preview { border-radius: 3px; }
+
+/* ---------- Læselejren ---------- */
+.warm-list { display: flex; flex-direction: column; gap: 6px; }
+button.node-card.warm { width: 100%; text-align: left; color: inherit; font: inherit; cursor: pointer; }
+.node-card.warm .big-ico { font-size: 28px; }
+.stars { color: var(--gold); font-size: 14px; }
+.dmark { color: #7cf0fc; text-decoration: underline 4px; text-underline-offset: 6px; }
+.btn.dkind { display: flex; align-items: center; gap: 10px; text-align: left; }
+.btn.dkind .big-ico { font-size: 26px; }
+.btn.dkind small { opacity: .8; }
+.story { background: linear-gradient(#fff2cc, #f0d8a0); color: #2a1800; padding: 10px 12px; border: 3px solid #ac7c00; box-shadow: 0 0 0 3px #000; line-height: 1.5; }
+.tok { background: none; border: none; font: inherit; font-size: 24px; color: inherit; padding: 1px 3px; margin: 0 1px; cursor: pointer; border-radius: 3px; }
+.tok.on { background: #7cf0fc; box-shadow: 0 0 0 2px #0058f8; }
+.tok.good { background: var(--lgreen); box-shadow: none; }
+.tok.bad { background: #f87858; box-shadow: none; }
+.tok.miss { background: #f8d878; box-shadow: 0 0 0 2px #ac7c00; }
+.emoji-big { font-size: 56px; text-align: center; line-height: 1.2; }
+.emoji-big.small { font-size: 34px; }
+.ls.code { border-color: var(--gold); background: #3a2808; }
+.coderow { display: flex; justify-content: center; gap: 3px; }
+.ls.code.small { width: 24px; height: 28px; font-size: 11px; color: #ac7c00; }
+.ls.code.small.good { color: var(--gold); border-color: var(--gold); }
+.built { min-height: 54px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; padding: 6px; background: #000; border-bottom: 4px solid #5a5aa0; }
+.built.good { border-color: var(--lgreen); }
+.built.bad { border-color: #f87858; animation: shake .3s; }
+.wtile { font-size: 22px; padding: 8px 10px; background: #ac7c00; color: #fff; border: none; cursor: pointer; box-shadow: inset -3px -3px 0 #503000, inset 3px 3px 0 #f8b800, 0 0 0 2px #000; }
+.wtile.in { background: #3060b0; box-shadow: inset -3px -3px 0 #102860, inset 3px 3px 0 #70a8f8, 0 0 0 2px #000; }
+.wtile.used { visibility: hidden; }
