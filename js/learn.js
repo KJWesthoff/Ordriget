@@ -133,10 +133,11 @@ export function misspellings(w) {
   return out;
 }
 
-// Laver et spørgsmål. kind: hug | pick | type | fix | scramble | wheel | vowel
+// Laver et spørgsmål. kind: hug | pick | type | fix | scramble | wheel | vowel | build
 // (sieve bygges med makeSieve, fordi den bruger flere ord)
 export function makeQuestion(w, kind) {
   if (kind === 'scramble') return { type: 'scramble', w };
+  if (kind === 'build') return makeBuild(w) || makeQuestion(w, 'pick');
   if (kind === 'wheel') return makeWheel(w) || makeQuestion(w, 'pick');
   if (kind === 'vowel') return [...w.word].some(c => VOW.includes(c)) ? { type: 'vowel', w } : makeQuestion(w, 'pick');
   if (kind === 'hug') kind = (w.opts && Math.random() < 0.65) ? 'choice' : 'pick';
@@ -157,6 +158,21 @@ export function sentenceWith(w, fill) {
   if (!w.sentence) return '';
   let s = w.sentence.replace('___', fill);
   return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+// Byg sætningen: ordets egen sætning i brikker + én falsk brik med en typisk stavefejl.
+const PUNCT = /[.,!?:»«"]/g;
+export function makeBuild(w) {
+  if (!w.sentence) return null;
+  const sentence = sentenceWith(w, w.word);
+  const toks = sentence.split(' ');
+  if (toks.length < 3) return null;
+  const at = toks.findIndex(t => t.replace(PUNCT, '').toLowerCase() === w.word);
+  const bad = misspellings(w)[0];
+  if (at < 0 || !bad) return { type: 'build', w, sentence };
+  const core = toks[at].replace(PUNCT, '');
+  const shown = core[0] !== core[0].toLowerCase() ? bad[0].toUpperCase() + bad.slice(1) : bad;
+  return { type: 'build', w, sentence, decoy: { text: toks[at].replace(core, shown), word: bad } };
 }
 
 // Bogstavhjul-lås: ordets svære del bliver et hjul, plus evt. et ekstra vokalhjul.

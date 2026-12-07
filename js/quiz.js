@@ -5,6 +5,7 @@ import { speak, canSay, sfx, stopSpeech } from './audio.js';
 import { sentenceWith, shuffle, VOW } from './learn.js';
 import { tipFor } from './data/words.js';
 import { save } from './state.js';
+import { askBuild } from './reading.js';
 
 const show = s => (s === '' ? '(intet)' : s);
 
@@ -42,6 +43,7 @@ export function ask(q, { header = null, hint = null, label = '' } = {}) {
   if (q.type === 'wheel') return askWheel(q, header, hint, label);
   if (q.type === 'vowel') return askVowel(q, header, hint, label);
   if (q.type === 'sieve') return askSieve(q, header, hint, label);
+  if (q.type === 'build') return askBuildQ(q, header, hint, label);
   return askType(q, header, hint, label);
 }
 
@@ -337,6 +339,12 @@ function askSieve(q, header, hint, label) {
     setPanel(header, area);
     render();
   });
+}
+
+// Byg ordets sætning af brikker. Én brik er ordet stavet forkert (Vrøvls falske brik).
+async function askBuildQ(q, header, hint, label) {
+  const r = await askBuild(header, { sentence: q.sentence, decoy: q.decoy, hint, label: label || '🧱 Byg sætningen – pas på den falske brik' });
+  return { correct: r.correct, hinted: r.hinted, typed: r.usedDecoy && q.decoy ? q.decoy.word : null };
 }
 
 // Efter en fejl: Se – Dæk – Skriv – Tjek

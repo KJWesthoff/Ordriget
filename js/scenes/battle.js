@@ -7,7 +7,9 @@ import { Session, makeQuestion, makeSieve, recordAnswer, missedWord } from '../l
 import { ask, correction } from '../quiz.js';
 import { tween, wait, floatText, burst, rise, shake, ease } from '../fx.js';
 import { grantRewards } from '../flow.js';
-import { SKILLS_INTRO } from '../data/story.js';
+import { SKILLS_INTRO, TRAP_INTRO, SAETNING_INTRO } from '../data/story.js';
+import { parseEntry } from '../data/words.js';
+import { askD, askOdd, askClue, randomDItem, randomRhyme, randomClue, pick } from '../reading.js';
 
 const HERO_X = 60, FLOOR = 152, MON_X = 188;
 
@@ -25,7 +27,7 @@ export class BattleScene {
     this.mp = this.st.maxMp;
     this.freeHints = 3 + this.st.petHint;
     this.streak = 0; this.bestStreak = 0;
-    this.shield = 0; this.counter = false; this.turn = 0;
+    this.shield = 0; this.counter = false; this.turn = 0; this.trapWave = -1;
     this.wave = 0; this.phase = 0;
     this.rewards = { xp: 0, gold: 0, correct: 0, total: 0 };
     this.hero = { ox: 0, oy: 0, flash: 0 };
@@ -81,6 +83,14 @@ export class BattleScene {
         continue;
       }
       this.turn++;
+      // Ordfælde: højst én pr. monster, aldrig i bosskampe
+      if (!this.o.boss && this.turn >= 2 && this.trapWave !== this.wave && Math.random() < 0.3) {
+        this.trapWave = this.wave;
+        await this.trap();
+        if (this.hp <= 0) { await this.defeat(); return; }
+        if (this.mon.hp <= 0) { if (!(await this.monsterDown())) { await this.victory(); return; } }
+        continue;
+      }
       if (this.o.boss && this.turn % 4 === 0) {
         await this.bossSpecial();
         if (this.hp <= 0) { await this.defeat(); return; }
@@ -97,6 +107,10 @@ export class BattleScene {
       if (skills.length && !save.seen.skills) {
         save.seen.skills = true; persist();
         await dialog(SKILLS_INTRO);
+      }
+      if (skills.some(a => a.id === 'saetning') && !save.seen.saetning) {
+        save.seen.saetning = true; persist();
+        await dialog(SAETNING_INTRO);
       }
       const locked = (lbl, sub) => btn(h('span', {}, lbl, h('small', {}, sub)), () => {}, 'act', { disabled: true });
       const main = () => setPanel(
@@ -150,6 +164,7 @@ export class BattleScene {
       hug: '⚔️ Vælg det rigtige',
       dobbelt: '🗡️ Dobbelthug',
       hvirvel: '🌀 Hvirvelhug: sæt bogstaverne i rækkefølge',
+      saetning: '🧱 Sætningshug: byg sætningen',
       modhug: '↩️ Modhug: find den rigtige',
       rune: '🔱 Runeklinge: drej hjulene',
       storm: '🌪️ Ordstorm: tryk på alle rigtige ord',
@@ -203,6 +218,45 @@ export class BattleScene {
         if (this.hp <= 0 || this.mon.hp <= 0) return;
         if (a.multi) return;
       }
+    }
+  }
+
+  // Ordfælde: monstret kaster en læse-/lytteopgave. Klares den, får helten et gratis hug.
+  async trap() {
+    if (!save.seen.trap) { save.seen.trap = true; persist(); await dialog(TRAP_INTRO); }
+    this.banner = { text: 'ORDFÆLDE!', t: 1.6, color: '#f8b800' };
+    sfx('shield');
+    await wait(700);
+    const name = this.mon.def.name, head = this.header();
+    const kind = pick(['d', 'build', 'clue', 'odd']);
+    let ok = false, after = null;
+    if (kind === 'd') ok = await askD(head, randomDItem(), `🪤 ${name} brøler et ord. Hvilket d hører du?`);
+    else if (kind === 'odd') ok = await askOdd(head, randomRhyme(), `🪤 ${name} har gemt et vrøvleord. Find det!`);
+    else if (kind === 'clue') {
+      const [emoji, word, clue] = randomClue();
+      const typed = await askClue(head, [emoji, word, clue, -1], null, `🪤 ${name} kaster en gåde. Hvad er det?`);
+      ok = typed === word;
+      if (!ok) after = () => correction(parseEntry(word, 'read'), { typed });
+    } else {
+      const w = this.session.next();
+      const q = makeQuestion(w, 'build');
+      const r = await ask(q, { header: head, hint: this.hint(), label: q.type === 'build' ? `🪤 ${name} har blandet en sætning – og gemt en falsk brik!` : `🪤 ${name} har lavet stavefejl. Find den rigtige!` });
+      recordAnswer(w, r);
+      ok = r.correct;
+      if (!ok) { const mw = missedWord(w, r); this.session.miss(mw); after = () => correction(mw, { typed: r.typed }); }
+    }
+    this.rewards.total++;
+    persist();
+    if (ok) {
+      this.rewards.correct++;
+      this.rewards.xp += 5;
+      setPanel(this.header(), h('div', { class: 'praise' }, 'Fælden er gennemskuet! 🪤', h('div', { class: 'small' }, 'Gratis hug!')));
+      this.gainEnergy(1);
+      await this.heroAct({ id: 'trap', mult: 1.3 });
+    } else {
+      this.streak = 0;
+      await this.monsterAttack(1);
+      if (after) await after();
     }
   }
 

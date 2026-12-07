@@ -13,12 +13,13 @@ const LAYOUTS = [
 // Skattekister: hver lås er en staveopgave (se quiz.js)
 const CHESTS = [
   { after: 1, name: 'Egetræskisten', locks: ['wheel', 'vowel'] },
-  { after: 5, name: 'Jernkisten', locks: ['wheel', 'sieve', 'vowel'] },
+  { after: 5, name: 'Jernkisten', locks: ['wheel', 'build', 'sieve', 'vowel'] },
 ];
 export const LOCK_NAMES = {
   wheel: '🔒 Bogstavhjul-låsen',
   vowel: '🔒 Vokal-låsen',
   sieve: '🔒 Sandhedens lås',
+  build: '🔒 Sætningslåsen',
 };
 
 export const CHAPTERS = [
@@ -163,6 +164,7 @@ export const ABILITIES = [
   { id: 'hug',     kind: 'sword', name: 'Sværdhug',    lvl: 1,  mp: 0, q: 'hug',      mult: 1,   icon: '⚔️', desc: 'Vælg det rigtige bogstav. Giver +1 ekstra livsenergi.' },
   { id: 'dobbelt', kind: 'sword', name: 'Dobbelthug',  lvl: 2,  mp: 1, q: 'hug',      mult: 0.9, multi: 2, icon: '🗡️', desc: 'To bogstaver i træk → to lynhurtige hug.' },
   { id: 'heal',    kind: 'magic', name: 'Helbred',     lvl: 2,  mp: 3, q: 'type',     heal: 0.5, icon: '💚', desc: 'Skriv ordet → få halvdelen af dit liv tilbage.' },
+  { id: 'saetning', kind: 'sword', name: 'Sætningshug', lvl: 3, mp: 1, q: 'build',   mult: 1.6, icon: '🧱', desc: 'Byg ordets sætning – pas på Vrøvls falske brik → et kraftigt hug.' },
   { id: 'fire',    kind: 'magic', name: 'Ildkugle',    lvl: 3,  mp: 2, q: 'type',     mult: 2.2, icon: '🔥', desc: 'Skriv hele ordet → dobbelt skade.' },
   { id: 'hvirvel', kind: 'sword', name: 'Hvirvelhug',  lvl: 4,  mp: 2, q: 'scramble', mult: 2.2, icon: '🌀', desc: 'Sæt bogstaverne i rækkefølge → en snurrende hvirvel.' },
   { id: 'frost',   kind: 'magic', name: 'Frostskjold', lvl: 5,  mp: 2, q: 'pick',     mult: 0.6, shield: 2, icon: '🛡️', desc: 'Find den rigtige stavning → blokér de næste 2 angreb.' },

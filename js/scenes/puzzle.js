@@ -6,6 +6,7 @@ import { ITEMS, CHAPTERS } from '../data/game.js';
 import { Session, makeQuestion, record, recordAnswer, missedWord, misspellings, shuffle } from '../learn.js';
 import { ask, correction } from '../quiz.js';
 import { tween, wait, burst, floatText, shake } from '../fx.js';
+import { askD, askRhyme, askStory, playCrossword, dItems, randomRhyme, randomStory, randomCrossword } from '../reading.js';
 import { grantRewards } from '../flow.js';
 
 const RUNES = ['Æ', 'Ø', 'Å', 'H', 'R', 'K'];
@@ -49,8 +50,10 @@ export class PuzzleScene {
       await dialog([['ulla', 'En runedør! Hver rune lyser, når du løser en ordgåde. Tænd alle fire, så åbner døren.'], ['ulla', 'Her slår ingen monstre – så tag dig god tid.']]);
     }
     // fire runer: to faste opgaver og to tilfældige fra de nye gåder
-    const extra = shuffle(['scramble', 'wheel', 'vowel']);
-    const tasks = [extra[0], 'finderror', extra[1], 'bridge'];
+    // stave-runer med ordene fra området + én læse-rune fra Læselejren
+    const spell = shuffle(['scramble', 'wheel', 'vowel', 'build']);
+    const read = shuffle(['dsort', 'rhyme', 'cross', 'story']);
+    const tasks = [spell[0], 'finderror', read[0], Math.random() < 0.5 ? 'bridge' : spell[1]];
     for (const tk of tasks) {
       let ok = false;
       while (!ok) ok = await this[tk]();
@@ -82,6 +85,31 @@ export class PuzzleScene {
   scramble() { return this.one(this.session.next(), 'scramble', '🧩 Sæt bogstaverne i rækkefølge'); }
   wheel() { return this.one(this.session.next(), 'wheel', '🎡 Runehjulene: drej, så ordet staves rigtigt'); }
   vowel() { return this.one(this.session.next(), 'vowel', '🔤 Runen mangler vokalerne – sæt dem ind'); }
+
+  build() { return this.one(this.session.next(), 'build', '🧱 Runen viser en sætning – men én brik er falsk'); }
+
+  tally(r) { this.total += r.total; this.correct += r.correct; this.xp += 2 * r.correct; persist(); }
+  async dsort() {
+    let n = 0;
+    const items = dItems(1, 1, 1);
+    for (let i = 0; i < items.length; i++) if (await askD(this.header(`d-runen ${i + 1}/3`), items[i], '🔤 Runen hvisker et ord. Hvilket d hører du?')) n++;
+    this.tally({ correct: n, total: 3 });
+    return n >= 2;
+  }
+  async rhyme() {
+    const r = await askRhyme(this.header(), randomRhyme(), 5, 3);
+    this.tally(r);
+    return r.correct >= r.total - 1;
+  }
+  async cross() {
+    this.tally(await playCrossword(l => this.header('🧩 ' + l), randomCrossword()));
+    return true;
+  }
+  async story() {
+    const r = await askStory(this.header(), randomStory());
+    this.tally(r);
+    return r.correct >= Math.ceil(r.total * 0.6);
+  }
 
   async bridge() {
     let stones = 0;

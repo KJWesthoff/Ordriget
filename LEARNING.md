@@ -43,6 +43,15 @@ assignments he found hard in his Danish reading workbook. All words, stories and
 | Hvad sker der? | Builds a sentence from word tiles, then spells its tricky word | His sentence writing had *valter* (vælter), *mysik* (musik) |
 
 Each station gives stars (best result is kept), XP and gold. There's no time pressure and no monsters.
+
+The same task types are also mixed into the main game, so it isn't the same kind of question every time:
+
+| Where | What |
+|---|---|
+| Battles: **Ordfælde** (word trap) | Now and then (at most once per monster, never in boss fights) the monster springs a surprise: "Hvilket d?", find the nonsense word, an emoji riddle, or a sentence with a fake tile. Solving it gives a free hit and energy; failing lets the monster strike |
+| Battles: **Sætningshug** 🧱 | New sword technique (level 3, 1 energy): build the word's own example sentence from tiles. One tile is the word misspelled (*hæst*), so it's still a spelling question and counts in the spaced repetition |
+| Rune doors | Each door now has one reading rune (tre slags d, rim, billedkryds or find blødt d) plus spelling runes drawn from a bigger pool that includes sentence building |
+| Jernkisten | Gets a fourth lock: Sætningslåsen (build the sentence) |
 A good routine is one Læselejren station before a battle, starting with *Tre slags d*. The d rules here (hard first,
 soft after a vowel, silent after n/l/r) are a simplification; casual speech varies, so words with unclear
 pronunciation (*havde*, *sagde*, *med*, *ned*) are left out. Change the lists in `js/data/warmup.js` to match

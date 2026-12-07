@@ -60,7 +60,7 @@ export class ChestScene {
   async solve(kind) {
     const w = this.session.next();
     const q = kind === 'sieve' ? makeSieve([w, ...Array.from({ length: 5 }, () => this.session.next())]) : makeQuestion(w, kind);
-    const r = await ask(q, { header: this.header(), hint: this.hint(), label: kind === 'sieve' ? null : LOCK_NAMES[kind] + ': ' + (kind === 'wheel' ? 'drej hjulene' : 'sæt vokalerne ind') });
+    const r = await ask(q, { header: this.header(), hint: this.hint(), label: kind === 'sieve' ? null : LOCK_NAMES[kind] + ': ' + (kind === 'wheel' ? 'drej hjulene' : kind === 'build' ? 'byg sætningen' : 'sæt vokalerne ind') });
     recordAnswer(w, r);
     this.total++;
     persist();

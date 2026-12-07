@@ -195,6 +195,15 @@ export const CHEST_INTRO = [
   ['ulla', 'Ingen monstre her. Tag den tid, du har brug for.'],
 ];
 
+export const TRAP_INTRO = [
+  ['ulla', 'Pas på – en ordfælde! Monstrene har lært tricks fra Læselejren.'],
+  ['ulla', 'Gennemskuer du fælden, får du et gratis hug. Ellers slår monstret.'],
+];
+export const SAETNING_INTRO = [
+  ['ulla', 'Du har lært en ny sværdteknik: Sætningshug! 🧱'],
+  ['ulla', 'Byg ordets sætning af brikkerne. Men pas på – Vrøvl har lagt én falsk brik, hvor ordet er stavet forkert.'],
+];
+
 export const TRAINING_INTRO = [
   ['ulla', 'Velkommen til Træningstårnet! Her øver vi de ord, der trænger mest – også dem fra tidligere områder.'],
   ['ulla', 'Første gang hver dag får du en skattekiste. Hjernen husker bedst, når man øver lidt hver dag!'],

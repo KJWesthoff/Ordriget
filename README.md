@@ -4,6 +4,8 @@ A Danish spelling RPG for an 11-year-old moving from US 5th grade to Danish 5th 
 adventure in an 8-bit style: turn-based battles, rune-door puzzles, villages with shops, bosses, levels,
 equipment, cosmetics, pets, magic and a story about the villain Vrøvl. There is also a warm-up area, **Læselejren**,
 with listening and reading tasks (three kinds of d, real vs. nonsense words, picture crossword, build-a-sentence).
+The same tasks show up in the main game as battle word traps, a sentence-building sword technique, rune-door runes
+and a chest lock.
 
 All game text is in Danish. The spelling content focuses on the errors a bilingual child is most likely to make
 (see [LEARNING.md](LEARNING.md)).
@@ -35,7 +37,7 @@ Then on GitHub, go to **Settings → Pages → Build and deployment**, set **Sou
 
 ## Read-aloud voice (Oplæsning)
 
-All game words, example sentences, story lines and the Læselejren words, clues and stories are pre-recorded in `audio/` (about 590 MP3 clips, 7.5 MB) with
+All game words, example sentences, story lines and the Læselejren words, clues and stories are pre-recorded in `audio/` (about 600 MP3 clips, 7.6 MB) with
 [Piper](https://github.com/rhasspy/piper), using the Danish voice `da_DK-talesyntese-medium`, which was trained
 on a CC0 dataset. Every device hears the same voice, and dictation works offline and on devices that have no
 Danish voice installed. Custom words ("Egne ord") and story lines containing the hero's name fall back to the
@@ -83,6 +85,7 @@ python3 -m http.server 8000   # then open http://localhost:8000
 | `js/data/warmup.js` | Læselejren content: d-words by kind, soft-d stories, rhyme families, picture crosswords, sentence scenes |
 | `js/data/game.js` | Areas, chests, monsters, items, sword techniques and magic (`ABILITIES`), stats |
 | `js/learn.js` | Spaced repetition (Leitner boxes), word picking, misspelling generator |
+| `js/reading.js` | The reading/listening tasks (three kinds of d, soft-d story, rhymes, picture clues, build the sentence), shared by Læselejren, battles, rune doors and chests |
 | `js/quiz.js` | Question screens (letter choice, pick, dictation, fix, scramble, letter wheels, vowel lock, "find all correct words") and the "Se – Dæk – Skriv – Tjek" correction |
 | `js/gfx.js` | Pixel-art sprites (text grids) and map/background generation |
 | `js/audio.js` | Chiptune music, sound effects, Danish text-to-speech |
